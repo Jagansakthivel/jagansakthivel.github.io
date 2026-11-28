@@ -295,6 +295,7 @@ function Workbench() {
         <div className="scene-horizon" />
         {tools.map((tool, index) => {
           const active = category === 'all' || tool.category === category
+          if (!active) return null
           const style = { '--brand': tool.color, '--delay': `${index * 55}ms` } as CSSProperties
           return <button
             key={tool.name}
@@ -304,15 +305,16 @@ function Workbench() {
             onFocus={() => setSelected(tool.name)}
             onClick={() => setSelected(tool.name)}
             aria-label={`${tool.name}: ${tool.description}`}
+            aria-pressed={selected === tool.name}
           >
-            <span className="tool-body">{tool.slug ? <img src={publicAsset(`logos/${tool.slug}.svg`)} alt="" loading="lazy" /> : <b>Google<br />Antigravity</b>}</span>
+            <span className="tool-body">{tool.slug ? <img src={publicAsset(`logos/${tool.slug}.svg`)} alt="" loading="lazy" /> : <b className="tool-monogram" aria-hidden="true">AG</b>}</span>
             <span className="tool-label"><b>{tool.name}</b><small>{tool.description}</small></span>
           </button>
         })}
         <div className="scene-caption"><b>{selected}</b><p>{tools.find(tool => tool.name === selected)?.description}</p></div>
       </div>
       <div className="tool-categories" aria-label="Filter tools">
-        {['all', 'development', 'design', 'databases', 'ai'].map(item => <button className={category === item ? 'active' : ''} onClick={() => setCategory(item)} key={item}>{item === 'ai' ? 'AI tools' : item[0].toUpperCase() + item.slice(1)}</button>)}
+        {['all', 'development', 'design', 'databases', 'ai'].map(item => <button className={category === item ? 'active' : ''} aria-pressed={category === item} onClick={() => { setCategory(item); setSelected(tools.find(tool => item === 'all' || tool.category === item)?.name ?? 'React') }} key={item}>{item === 'ai' ? 'AI tools' : item[0].toUpperCase() + item.slice(1)}</button>)}
       </div>
     </section>
   )
