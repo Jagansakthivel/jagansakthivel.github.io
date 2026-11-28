@@ -237,14 +237,18 @@ const tools: Tool[] = [
   { name: 'Vercel', slug: 'vercel', category: 'development', description: 'Deploying and sharing web projects.', depth: 'back', position: 'p19', color: '#e7e7e9' },
 ]
 
+const workflowStages = [
+  { title: 'Explore & design', description: 'Ideas, research and interface design', tools: ['ChatGPT', 'Gemini', 'Figma'] },
+  { title: 'Development environment', description: 'The workspace and coding assistants', tools: ['Linux', 'VS Code', 'Google Antigravity', 'GitHub Copilot'] },
+  { title: 'Frontend', description: 'The user-facing experience', tools: ['JavaScript', 'TypeScript', 'React', 'Tailwind CSS', 'Vite'] },
+  { title: 'Backend & data', description: 'APIs, application logic and persistence', tools: ['Node.js', 'Express.js', 'MongoDB', 'MySQL'] },
+  { title: 'Version control & delivery', description: 'From source code to a live application', tools: ['Git', 'GitHub', 'Vercel'] },
+]
+
 function Workbench() {
-  const [category, setCategory] = useState('all')
   const [selected, setSelected] = useState('React')
   const [visible, setVisible] = useState(false)
   const sceneRef = useRef<HTMLDivElement>(null)
-  const pointerTarget = useRef({ x: 0, y: 0 })
-  const pointerState = useRef({ x: 0, y: 0, vx: 0, vy: 0 })
-
   useEffect(() => {
     const element = sceneRef.current
     if (!element) return
@@ -252,69 +256,32 @@ function Workbench() {
     observer.observe(element)
     return () => observer.disconnect()
   }, [])
-
-  useEffect(() => {
-    const scene = sceneRef.current
-    if (!scene || !visible) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
-    let frame = 0
-    const tick = () => {
-      const state = pointerState.current
-      state.vx = (state.vx + (pointerTarget.current.x - state.x) * .07) * .8
-      state.vy = (state.vy + (pointerTarget.current.y - state.y) * .07) * .8
-      state.x += state.vx
-      state.y += state.vy
-      scene.style.setProperty('--front-x', `${state.x * 25}px`)
-      scene.style.setProperty('--front-y', `${state.y * 18}px`)
-      scene.style.setProperty('--mid-x', `${state.x * 13}px`)
-      scene.style.setProperty('--mid-y', `${state.y * 9}px`)
-      scene.style.setProperty('--back-x', `${state.x * 6}px`)
-      scene.style.setProperty('--back-y', `${state.y * 4}px`)
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [visible])
-
-  const move = (event: MouseEvent<HTMLDivElement>) => {
-    if (!sceneRef.current) return
-    const rect = sceneRef.current.getBoundingClientRect()
-    pointerTarget.current = {
-      x: (event.clientX - rect.left) / rect.width - .5,
-      y: (event.clientY - rect.top) / rect.height - .5,
-    }
-  }
-
+  const currentTool = tools.find(tool => tool.name === selected)
   return (
     <section className="workbench section" id="workbench">
-      <div className="workbench-heading"><h2>My digital<br /><em>workbench.</em></h2><p>The tools behind the things I build.</p></div>
-      <div className={`tool-scene ${visible ? 'running' : 'paused'}`} ref={sceneRef} onMouseMove={move} onMouseLeave={() => {
-        pointerTarget.current = { x: 0, y: 0 }
-      }}>
-        <div className="scene-horizon" />
-        {tools.map((tool, index) => {
-          const active = category === 'all' || tool.category === category
-          if (!active) return null
-          const style = { '--brand': tool.color, '--delay': `${index * 55}ms` } as CSSProperties
-          return <button
-            key={tool.name}
-            className={`tool-object tool-${tool.slug || 'antigravity'} ${tool.depth} ${tool.position} ${tool.primary ? 'primary-tool' : ''} ${active ? '' : 'deemphasized'} ${selected === tool.name ? 'selected' : ''}`}
-            style={style}
-            onMouseEnter={() => setSelected(tool.name)}
-            onFocus={() => setSelected(tool.name)}
-            onClick={() => setSelected(tool.name)}
-            aria-label={`${tool.name}: ${tool.description}`}
-            aria-pressed={selected === tool.name}
-          >
-            <span className="tool-body">{tool.slug ? <img src={publicAsset(`logos/${tool.slug}.svg`)} alt="" loading="lazy" /> : <b className="tool-monogram" aria-hidden="true">AG</b>}</span>
-            <span className="tool-label"><b>{tool.name}</b><small>{tool.description}</small></span>
-          </button>
-        })}
-        <div className="scene-caption"><b>{selected}</b><p>{tools.find(tool => tool.name === selected)?.description}</p></div>
-      </div>
-      <div className="tool-categories" aria-label="Filter tools">
-        {['all', 'development', 'design', 'databases', 'ai'].map(item => <button className={category === item ? 'active' : ''} aria-pressed={category === item} onClick={() => { setCategory(item); setSelected(tools.find(tool => item === 'all' || tool.category === item)?.name ?? 'React') }} key={item}>{item === 'ai' ? 'AI tools' : item[0].toUpperCase() + item.slice(1)}</button>)}
+      <div className="workbench-heading"><h2>My digital<br /><em>workbench.</em></h2><p>From an idea to a live product.</p></div>
+      <div className={`tool-scene workflow-scene ${visible ? 'running' : 'paused'}`} ref={sceneRef}>
+        <ol className="workflow-stages">
+          {workflowStages.map((stage, stageIndex) => (
+            <li className="workflow-stage" key={stage.title}>
+              <div className="workflow-stage-heading"><span className="workflow-stage-dot" aria-hidden="true" /><h3>{stage.title}</h3><p>{stage.description}</p></div>
+              <div className="workflow-nodes">
+                {stage.tools.map((name, index) => {
+                  const tool = tools.find(item => item.name === name)!
+                  return <button key={name}
+                    className={`tool-object tool-${tool.slug || 'antigravity'} ${selected === name ? 'selected' : ''}`}
+                    style={{ '--brand': tool.color, '--float-delay': `${-(stageIndex * 1.1 + index * .8)}s` } as CSSProperties}
+                    onMouseEnter={() => setSelected(name)} onFocus={() => setSelected(name)} onClick={() => setSelected(name)}
+                    aria-label={`${name}: ${tool.description}`} aria-pressed={selected === name}>
+                    <span className="tool-body"><img src={tool.slug ? publicAsset(`logos/${tool.slug}.svg`) : 'https://antigravity.google/assets/image/brand/antigravity-icon__full-color.png'} alt="" loading="lazy" /></span>
+                    <span className="tool-label"><b>{name}</b></span>
+                  </button>
+                })}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="scene-caption" aria-live="polite"><b>{selected}</b><p>{currentTool?.description}</p></div>
       </div>
     </section>
   )
