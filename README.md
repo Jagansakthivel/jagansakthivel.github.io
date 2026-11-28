@@ -1,43 +1,52 @@
-# Jagan Sakthivel — Portfolio V4
+# Jagan Sakthivel — Portfolio
 
-Standalone React/Vite source adapted from your Figma Make project. Signal Sculpture artwork, screenshots, motion, Workbench, Kernel Diaries, Lab and personal editorial sections are retained.
+[Visit the portfolio](https://jagansakthivel.github.io/) · [GitHub profile](https://github.com/Jagansakthivel)
+
+A personal developer portfolio built with React, TypeScript and Vite. I wanted a place to explain the engineering behind my projects rather than simply list technologies.
+
+## Inside the site
+
+- **Signal Sculpture:** a procedural Canvas animation with cursor response and theme-aware copper filaments.
+- **Selected work:** SwiftDocs, LocalDrop and Capacity Connect, with real screenshots, macOS-inspired previews and engineering notes.
+- **Digital Workbench:** an interactive map of my development workflow.
+- **Kernel Diaries:** an animated map of my Linux explorations.
+- **Accessibility:** keyboard controls, reduced-motion support, responsive layouts and a persistent light/dark theme.
+
+### Project previews
+
+| SwiftDocs | LocalDrop |
+| --- | --- |
+| <img src="public/projects/swiftdocs-tools.png" alt="SwiftDocs interface" width="360"> | <img src="public/projects/localdrop-pairing-demo.png" alt="LocalDrop pairing demo" width="360"> |
 
 ## Run locally
-Use a Node.js version supported by Vite 8 (22.12+ or 20.19+). From this folder:
+
+Use Node.js 24 (the deployment workflow uses this version).
 
 ```sh
-npm install
-npm run typecheck
+npm ci
 npm run dev
-npm run build
 ```
 
-Deploy the Vite project to Vercel (build: `npm run build`, output: `dist`). `vercel.json` handles the Kernel Diaries route.
+```sh
+npm run typecheck
+npm run build
+npm run preview
+```
 
-## Before publishing
-- Verify the LocalDrop live URL, GitHub repositories, LinkedIn and public email. The supplied LocalDrop URL was taken from your latest resume details; reachability was not checked.
-- Replace `public/resume.html` with your final PDF or update its contents and links. This package includes a printable résumé summary, not the original final PDF.
-- Add certificate verification URLs only after obtaining the actual credential links.
-- Test mobile, keyboard, reduced motion, screenshot dialogs and every external link.
+## Deployment
 
-## Apply to your existing Make file
-The original Figma Make file was not modified. Use the accompanying Make prompt, or manually transfer the modified App.tsx, index.css and public/resume.html. Keep Make's own Vite configuration and document shell if staying inside Make; set title and description through its site settings. The standalone configuration here is intended for external deployment only.
+GitHub Actions builds the Vite application and publishes the `dist/` directory to GitHub Pages. The deployment workflow also copies the HTML shell for the Kernel Diaries route and the static fallback page.
 
-## V4 responsive fix
-Mobile and tablet layout use natural image dimensions, normal-flow screenshots and compact spacing; desktop remains unchanged. No Figma AI credits required for local deployment. The original Make file cannot be overwritten using the available connector. If manually editing Make, use `src/App.tsx`, `src/index.css`, and `src/SignalSculpture.tsx` together, plus `public/resume.html`; preserve Make's site configuration. 
+## Structure
 
-### Verification
-A Chromium layout fixture generated from the TSX markup (not a running React build) was checked at 320, 360, 390, 430, 768, 1024 and 1440px using the real screenshot assets and CSS, with fallback fonts. At 320–430px, inter-project spacing is 60px, collapsed notes have zero height, screenshots load, and the hero title/art container fit. No document-level horizontal overflow was measured at any tested width. React interactions, animation rendering and a full Vite build still require testing with installed dependencies.
+```text
+src/                 React components, artwork and styles
+public/              Project screenshots, SVG icons and résumé
+.github/workflows/   Build and deployment workflow
+```
 
-## V5 theme and typography
-The header sun/moon control toggles the theme; the system preference is used until a selection is stored in localStorage. Kernel Diaries has its own visible control using the same preference. The hero canvas adapts its copper colors in both modes, including reduced-motion mode. System Helvetica/Arial replaces external font imports; decorative micro-labels and repeated footer tags are removed.
+The project previews are real interface captures; the LocalDrop screenshot contains an inert demonstration session.
 
-## V6 project showcase
+## Contact
 
-All five screenshots now use macOS-inspired window frames with decorative traffic lights, window titles, and a click-to-enlarge action. Desktop layouts show the windows side by side; phones stack them in reading order. Both themes have their own window chrome. Extract the ZIP into a folder and run `npm install` then `npm run dev` from that folder (package.json is at the ZIP root).
-
-## V7 layout changes
-Unified project alignment, tighter responsive spacing, single project action row and zero-height collapsed notes. Validated static Chromium layout in both themes at 320, 390, 768, 950, 1024 and 1440 pixels. Full React runtime not tested here.
-
-### Email contact
-Email me opens Gmail compose in a new tab with the recipient prefilled. The visible email address and Mail app links retain standard mailto support. Gmail may require sign-in.
+[Portfolio](https://jagansakthivel.github.io/) · [LinkedIn](https://www.linkedin.com/in/jagan-sakthivel-dev/) · [Email](mailto:jagansakthi36@gmail.com)
