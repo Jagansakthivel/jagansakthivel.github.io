@@ -823,3 +823,31 @@ body { font-size: 16px; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) {
   .workbench .tool-scene .tool-body { transition: none; transform: none !important; }
 }
+
+
+/* Connected, floating workflow hierarchy */
+.workbench .workflow-scene { display: block; max-width: 1120px; padding: 0 clamp(18px,5vw,56px); }
+.workflow-stages { position: relative; list-style: none; margin: 0; padding: 0; }
+.workflow-stages::before { content: ''; position: absolute; top: 26px; bottom: 75px; left: 9px; width: 1px; background: linear-gradient(var(--accent),var(--line-strong)); }
+.workflow-stage { position: relative; display: grid; grid-template-columns: minmax(150px, .85fr) minmax(0,2.15fr); gap: 28px; align-items: center; padding: 22px 0 34px 36px; }
+.workflow-stage + .workflow-stage { border-top: 1px solid var(--line); }
+.workflow-stage-dot { position: absolute; top: 26px; left: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--bg); }
+.workflow-stage-heading h3 { font: 600 clamp(17px,2vw,23px)/1.2 var(--body); }
+.workflow-stage-heading p { color: var(--muted); font-size: 14px; margin-top: 7px; max-width: 230px; }
+.workflow-nodes { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: 18px 12px; position: relative; }
+.workbench .workflow-scene .workflow-nodes .tool-object { width: clamp(78px, 9vw, 108px); flex: 0 0 auto; }
+.workbench .workflow-scene .tool-body { width: clamp(56px,7vw,78px); animation: workflowFloat 6s ease-in-out var(--float-delay,0s) infinite; }
+.workbench .workflow-scene .tool-antigravity .tool-body { background: linear-gradient(145deg,#fff,#eef0f6); }
+.workbench .workflow-scene .tool-object:is(:hover,:focus-visible,.selected) .tool-body { animation-play-state: paused; }
+.workbench .workflow-scene.paused .tool-body { animation-play-state: paused; }
+.workbench .workflow-scene .scene-caption { margin-top: 12px; }
+@keyframes workflowFloat { 0%,100% { translate: 0 -3px; } 50% { translate: 0 4px; } }
+@media(max-width: 760px) {
+ .workflow-stage { grid-template-columns: 1fr; gap: 18px; padding-left: 29px; padding-bottom: 28px; }
+ .workflow-stage-heading p { max-width: none; }
+ .workbench .workflow-scene .workflow-nodes .tool-object { width: min(88px, calc((100% - 24px)/3)); }
+ .workflow-nodes { gap: 16px 12px; }
+}
+@media(prefers-reduced-motion: reduce) {
+ .workbench .workflow-scene .tool-body { animation: none; }
+}
