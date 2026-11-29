@@ -78,7 +78,7 @@
 .button.primary:hover { background: var(--accent); }
 .button.secondary { border: 1px solid var(--line-strong); color: var(--ink); }
 .button.secondary:hover { border-color: var(--accent-secondary); color: var(--ink); }
-.button.secondary > svg:first-child { width: 17px; fill: currentColor; stroke: none; }
+.button.secondary > svg:first-child { width: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; flex-shrink: 0; }
 .availability { margin: 28px 0 0 12%; color: var(--accent-secondary); font-size: 14px; }
 
 .section { max-width: 1440px; margin: 0 auto; padding: 150px max(5vw, 56px); }
@@ -936,13 +936,13 @@ body { font-size: 16px; line-height: 1.55; }
 @media(max-width:600px) {
  .site-shell { --gutter:clamp(16px,5vw,24px); --rhythm:48px; }
  .site-shell .nav { width:calc(100% - 24px); height:60px; padding-inline:7px; }
- .site-shell .hero { display:flex; flex-direction:column; align-items:stretch; gap:12px; padding-block:100px 28px; }
+ .site-shell .hero { display:flex; flex-direction:column; align-items:stretch; gap:4px; padding-block:100px 20px; }
  .site-shell .hero h1 { font-size:clamp(2rem,11.8vw,4.9rem); line-height:.96; }
  .site-shell .hero-intro { margin-bottom:18px; }
  .site-shell .hero-statement { margin:24px 0 20px; padding-left:12px; }
  .site-shell .hero-actions .button { flex:1 1 140px; padding:0 12px; gap:8px; }
  .site-shell .availability { margin-top:18px; }
- .site-shell .hero .signal-sculpture { width:min(42vw,180px); align-self:flex-end; margin-top:-4px; }
+ .site-shell .hero .signal-sculpture { width:min(100%, clamp(230px,72vw,320px)); align-self:center; aspect-ratio:1.15; flex:none; margin:-8px auto -12px; }
  .site-shell .work .project-heading h3 { font-size:clamp(1.85rem,8vw,2.7rem); }
  .site-shell .work .project-highlights,.site-shell .work .project-meta { grid-template-columns:minmax(0,1fr); gap:8px; }
  .site-shell .work .project-quick-links { width:100%; }
