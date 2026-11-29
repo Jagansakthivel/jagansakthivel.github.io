@@ -665,7 +665,9 @@ function Portfolio() {
         if (entry.isIntersecting) setActiveSection(entry.target.id)
       })
     }, { rootMargin: '-35% 0px -55% 0px' })
-    document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section))
+    document.querySelectorAll('main section[id]').forEach(section => {
+      if (links.some(link => link.href === `#${section.id}`) || section.id === 'top') sectionObserver.observe(section)
+    })
 
     return () => {
       document.removeEventListener('keydown', onKey)
@@ -680,14 +682,14 @@ function Portfolio() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="nav">
         <a className="monogram" href="#top" aria-label="Jagan Sakthivel, home"><span>J</span><span>S</span></a>
-        <nav className={menu ? 'open' : ''} aria-label="Primary navigation">
+        <nav className={menu ? 'open' : ''} id="primary-navigation" aria-label="Primary navigation">
           {links.map(link => <a className={activeSection === link.href.slice(1) ? 'active' : ''} aria-current={activeSection === link.href.slice(1) ? 'location' : undefined} href={link.href} onClick={() => setMenu(false)} key={link.label}>{link.label}</a>)}
         </nav>
         <div className="nav-controls"><ThemeToggle /><button className="command-trigger" onClick={event => {
           paletteReturnFocus.current = event.currentTarget
           setPalette(true)
         }} aria-label="Open command palette" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span className="command-text">Search</span></button>
-        <button className="menu-trigger" onClick={() => setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}><i /><i /></button></div>
+        <button className="menu-trigger" onClick={() => setMenu(!menu)} aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-controls="primary-navigation" aria-expanded={menu}><i /><i /></button></div>
       </header>
 
       <main id="main-content">
@@ -710,7 +712,7 @@ function Portfolio() {
         </section>
 
         <section className="work section" id="work">
-          <div className="section-intro"><h2>Software I’ve<br /><em>made useful.</em></h2><p>Three projects with live demos, source code and engineering notes. Explore the problem, approach and implementation behind each one.</p></div>
+          <div className="section-intro"><h2>Selected<br /><em>projects.</em></h2><p>Live demos, source code, and engineering decisions behind three projects.</p></div>
           <Project title="SwiftDocs" subtitle="Your documents. Your device. Your privacy." description="A privacy-first document toolkit with intelligent drag-and-drop file routing." stack={['React', 'TypeScript', 'pdf-lib', 'PDF.js', 'PWA']} highlights={['15 PDF, document and image utilities', '100% local processing — no file uploads', 'PDF signing, AES protection and metadata scrubbing', 'Installable PWA with offline support']} variant="swift" liveUrl="https://swiftdocs-theta.vercel.app/" sourceUrl="https://github.com/Jagansakthivel/swiftdocs" caseStudy={{ problem: 'Everyday document tasks often require uploading private files to a remote service or jumping between disconnected tools.', approach: 'SwiftDocs keeps processing in the browser and gathers the core PDF, document, and image workflows into one consistent tool directory.', architecture: 'An offline-first PWA built around browser file APIs and independent processing workflows. Local processing avoids a document-upload backend; each utility handles its own inputs and outputs.' }} />
           <Project title="LocalDrop" subtitle="From here. To there." description="AirDrop-style browser sharing with transfer approval, live speed and progress tracking." stack={['React', 'TypeScript', 'WebRTC', 'Cloudflare Workers', 'Durable Objects']} highlights={['Direct WebRTC transfer with QR or PIN pairing', 'Files, folders, live clipboard and voice notes', 'SHA-256 verification and native Save As', 'Edge signaling with WebSocket Hibernation']} variant="local" liveUrl="https://client-taupe-one-79.vercel.app/" sourceUrl="https://github.com/Jagansakthivel/localdrop" caseStudy={{ problem: 'Sharing a file or a piece of text between nearby devices should not require a complicated setup.', approach: 'LocalDrop pairs nearby devices using a four-digit PIN or QR code. I iterated on connection latency and transfer feedback, moving signaling from a cold-start-prone server to Cloudflare Workers and Durable Objects.', architecture: 'WebRTC data channels carry files directly between peers when a connection is established. Cloudflare Workers and a Durable Object coordinate signaling over WebSockets; receiver-confirmed bytes drive progress. The screenshot uses an inert demonstration session.' }} />
           <Project title="Capacity Connect / LearnMe" subtitle="From potential to proficiency." description="A learning platform that maps competencies, identifies skill gaps and connects them to practical learning paths." stack={['React', 'Express', 'MongoDB']} highlights={['Competency profiling', 'Skill-gap analysis', 'Learning pathways', 'Assessments and certifications']} variant="capacity" liveUrl="https://cc-project-lyart.vercel.app/" sourceUrl="https://github.com/Jagan090/CC_PROJECT" caseStudy={{ problem: 'Learners need a clear view of current capability, gaps, and the practical next steps for improvement.', approach: 'Our Smart India Hackathon project connects competency profiling with targeted learning resources, assessments, and visible progression. The interface brings skill gaps and learning pathways together.', architecture: 'A React client connected to an Express application layer and MongoDB-backed data model.' }} />
@@ -718,7 +720,7 @@ function Portfolio() {
 
         <section className="lab section" id="lab">
           <div className="lab-layout">
-            <div className="lab-copy"><h2>Not everything<br /><em>is finished.</em></h2><p>A place for prototypes and questions I’m still pulling apart.</p></div>
+            <div className="lab-copy"><h2>Experiments<br /><em>in progress.</em></h2><p>A place for prototypes and questions I’m still pulling apart.</p></div>
             <article className="lab-feature">
               <div className="lab-index">FileStream <span>In development</span></div>
               <div className="stream-art">
@@ -745,7 +747,7 @@ function Portfolio() {
         </section>
 
         <section className="credentials section" id="credentials">
-          <div className="section-intro"><h2>Learning, with<br /><em>evidence.</em></h2><p>Coursework and skill assessments that complement my hands-on projects.</p></div>
+          <div className="section-intro"><h2>Courses &<br /><em>certifications.</em></h2><p>Coursework and skill assessments that complement my hands-on projects.</p></div>
           <div className="credential-list">
             {[
               ['01', 'Meta · Coursera', 'Introduction to Front-End Development'],
