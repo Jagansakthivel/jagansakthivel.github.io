@@ -50,3 +50,9 @@ The project previews are real interface captures; the LocalDrop screenshot conta
 ## Contact
 
 [Portfolio](https://jagansakthivel.github.io/) · [LinkedIn](https://www.linkedin.com/in/jagan-sakthivel-dev/) · [Email](mailto:jagansakthi36@gmail.com)
+
+## Live projects
+
+- [SwiftDocs](https://swiftdocs-app.vercel.app/)
+- [LocalDrop](https://localdrop-app.vercel.app/)
+- [FileStream](https://filestream-app.vercel.app/)
