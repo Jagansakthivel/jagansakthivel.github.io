@@ -25,7 +25,7 @@ jobs:
       - name: Generate downloadable résumé from the current HTML
         run: |
           npx --yes playwright@1.56.1 install chromium --with-deps
-          npx --yes playwright@1.56.1 pdf --format A4 "file://$PWD/dist/resume.html" dist/resume.pdf
+          npx --yes playwright@1.56.1 pdf --paper-format A4 "file://$PWD/dist/resume.html" dist/resume.pdf
           test -s dist/resume.pdf
       - name: Add static route fallback
         run: |
