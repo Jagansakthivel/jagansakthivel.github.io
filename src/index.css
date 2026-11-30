@@ -326,7 +326,7 @@
   .menu-trigger { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); }.menu-trigger i { width: 15px; height: 1px; margin: 2px; display: block; background: var(--muted); }
   .hero { padding-top: 140px; align-items: flex-start; }.hero-copy { width: 100%; }.hero h1 { font-size: clamp(4.2rem, 15vw, 7rem); }.hero-statement, .hero-actions, .availability { margin-left: 0; }
   .section { padding: 115px 5vw; }.project { padding: 120px 0 100px; }.project-heading, .project.local .project-heading, .project.capacity .project-heading { margin-left: 0; }
-  .project.swift .project-visual, .project.local .project-visual, .project.capacity .project-visual { width: 100%; min-height: 650px; margin-left: 0; }
+  .project.swift .project-visual, .project.local .project-visual, .project.capacity .project-visual, .project.stream .project-visual { width: 100%; min-height: 650px; margin-left: 0; }
   .project-meta, .project.local .project-meta, .project.capacity .project-meta { margin-left: 0; grid-template-columns: 1fr 1fr; }.project-meta > p { grid-column: 1/-1; }.project-links { justify-content: flex-start; }
   .project-highlights, .project.local .project-highlights, .project.capacity .project-highlights, .case-toggle, .project.local .case-toggle, .project.capacity .case-toggle, .case-study, .project.local .case-study, .project.capacity .case-study { width: 100%; margin-left: 0; }
   .swift-primary { width: 50%; left: 2%; }.swift-secondary { width: 56%; right: 2%; }.local-primary { width: 94%; left: 3%; top: 16%; }.capacity-primary { width: 70%; left: 2%; }.capacity-secondary { width: 54%; right: 1%; }
@@ -421,7 +421,7 @@ main section[id] { scroll-margin-top: 100px; }
   .project-heading h4 { margin-top: 12px; }
   .project-index { margin-bottom: 12px; }
   .project-quick-links, .project.local .project-quick-links, .project.capacity .project-quick-links { margin: 0 0 20px; }
-  .project.swift .project-visual, .project.local .project-visual, .project.capacity .project-visual { width: 100%; min-height: 0; height: auto; margin: 0; }
+  .project.swift .project-visual, .project.local .project-visual, .project.capacity .project-visual, .project.stream .project-visual { width: 100%; min-height: 0; height: auto; margin: 0; }
   .project-visual.reveal, .project-visual.reveal.is-visible { clip-path: none; opacity: 1; }
   .screenshot-stage { position: relative; inset: auto; display: grid; align-items: center; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; perspective: none; animation: none; translate: none; }
   .screenshot-stage.local-stage { grid-template-columns: minmax(0, 1fr); }
@@ -573,7 +573,7 @@ body { font-size: 16px; line-height: 1.55; }
   --stage-center: #e8e3da;
   --stage-edge: #f0ede7;
 }
-.project.swift .project-visual, .project.local .project-visual, .project.capacity .project-visual {
+.project.swift .project-visual, .project.local .project-visual, .project.capacity .project-visual, .project.stream .project-visual {
   width: 100%; min-height: 0; height: auto; margin: 0;
   border: 1px solid var(--line); border-radius: 22px;
   background: radial-gradient(ellipse at 45% 35%, var(--stage-center), var(--stage-edge) 85%);
@@ -628,7 +628,7 @@ body { font-size: 16px; line-height: 1.55; }
   .screenshot-stage .screen-frame { transform: none !important; }
 }
 @media (max-width: 700px) {
-  .project.swift .project-visual, .project.local .project-visual, .project.capacity .project-visual { border-radius: 14px; }
+  .project.swift .project-visual, .project.local .project-visual, .project.capacity .project-visual, .project.stream .project-visual { border-radius: 14px; }
   .screenshot-stage.swift-stage, .screenshot-stage.capacity-stage, .screenshot-stage.local-stage { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; }
   .screenshot-stage .screen-frame { border-radius: 9px; }
   .window-titlebar { grid-template-columns: 43px minmax(0,1fr) 25px; padding: 0 8px; gap: 5px; min-height: 36px; }
@@ -968,3 +968,7 @@ body { font-size: 16px; line-height: 1.55; }
 .site-shell .screenshot-stage.stream-stage { grid-template-columns: repeat(2,minmax(0,1fr)); align-items:center; }
 .site-shell .stream-stage .screen-frame { position:relative; inset:auto; width:100%; min-width:0; }
 @media(max-width: 767px) { .site-shell .screenshot-stage.stream-stage { grid-template-columns:minmax(0,1fr); } }
+
+/* FileStream previews should follow their intrinsic content height at every breakpoint. */
+.site-shell .work .project.stream .project-visual { min-height: 0; height: auto; }
+.site-shell .screenshot-stage.stream-stage { position: relative; inset: auto; height: auto; min-height: 0; align-items: start; }
