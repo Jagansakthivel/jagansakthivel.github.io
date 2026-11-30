@@ -1035,3 +1035,63 @@ body { font-size: 16px; line-height: 1.55; }
  .project-showcase[data-single="true"] .showcase-enlarge { border-top:1px solid var(--line); }
 }
 @media(prefers-reduced-motion:reduce) { .project-showcase * { transition:none !important; } }
+
+/* Recruiter-first editorial refinements. */
+:root[data-theme="light"] { --muted:#514f47; }
+.site-shell { --nav-clearance:104px; }
+.site-shell .nav { background:var(--bg); backdrop-filter:none; -webkit-backdrop-filter:none; }
+.site-shell .nav nav.open { background:var(--bg); }
+.site-shell main :is(section[id],article[id],#main-content) { scroll-margin-top:var(--nav-clearance); }
+.site-shell :is(.hero h1,.section-intro h2,.work .project-heading h3,.workbench-heading h2,.about-copy .lead,.ferrari-copy h2,.kernel-teaser h2,.film-note h2,.contact h2) { letter-spacing:-.025em; }
+.site-shell .work .project-heading h4 { letter-spacing:-.01em; }
+.site-shell .work .engineering-insight { display:grid; grid-template-columns:minmax(120px, .23fr) minmax(0,1fr); align-items:baseline; gap:12px 24px; margin-top:18px; padding:13px 16px; background:var(--surface); border-left:2px solid var(--accent); border-radius:0 5px 5px 0; }
+.engineering-insight > span { color:var(--accent); font-size:12px; font-weight:600; }
+.engineering-insight > p { font-size:14px; line-height:1.55; color:var(--ink); margin:0; }
+.site-shell .workbench-heading { margin-inline:auto; }
+.skills-workbench { width:100%; max-width:calc(1240px + 2 * var(--gutter)); margin:28px auto 0; padding-inline:var(--gutter); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.skill-group { min-width:0; border-top:1px solid var(--line-strong); padding-top:16px; }
+.skill-group header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; margin-bottom:12px; }
+.skill-group header h3 { font-size:20px; color:var(--ink); font-weight:500; }
+.skill-group header p { font-size:12px; color:var(--muted); }
+.skill-group ul { list-style:none; margin:0; padding:0; }
+.skill-group li { display:grid; grid-template-columns:36px minmax(0,1fr); gap:12px; align-items:center; padding:11px 0; border-bottom:1px solid var(--line); }
+.skill-icon { width:36px; height:36px; display:grid; place-items:center; background:var(--surface); border:1px solid var(--line); border-radius:6px; font-size:10px; color:var(--ink); }
+.skill-icon img { width:23px; height:23px; object-fit:contain; }
+:root[data-theme="light"] .skill-icon :is(.skill-logo-express,.skill-logo-github,.skill-logo-vercel) { filter:brightness(0) saturate(100%); }
+.skill-group li h4 { font-size:14px; font-weight:600; color:var(--ink); }
+.skill-group li p { font-size:13px; color:var(--muted); line-height:1.5; margin-top:3px; }
+.ai-workflow-note { grid-column:1/-1; font-size:13px; line-height:1.65; color:var(--muted); padding:12px 0; }
+.ai-workflow-note strong { color:var(--ink); }
+.site-shell .credential-row { grid-template-columns:30px minmax(0,1fr); gap:14px; padding-block:16px; align-items:baseline; }
+.site-shell .credential-detail { font-size:14px; line-height:1.5; }
+.credential-evidence { display:inline-flex; align-items:center; gap:10px; min-height:44px; margin-top:12px; color:var(--accent); font-size:14px; }
+.credential-evidence svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.5; }
+.site-shell .ferrari-editorial { max-width:calc(1240px + 2 * var(--gutter)); margin:0 auto; padding-block:clamp(24px,4vw,48px); grid-template-columns:minmax(0,1fr) minmax(100px,24%); min-height:0; background-image:none; }
+.site-shell .ferrari-editorial::after { display:none; }
+.site-shell .ferrari-copy h2 { font-size:clamp(1.8rem,3vw,3rem); margin-top:10px; line-height:1.12; }
+.site-shell .ferrari-body { margin-top:12px; }
+.site-shell .ferrari-copy small { margin-top:12px; }
+.site-shell .ferrari-mark { margin:0; }
+.site-shell .ferrari-mark .shield { width:clamp(64px,9vw,128px); }
+.site-shell .ferrari-mark > span { margin-top:10px; font-size:12px; }
+.site-shell .aero-lines { display:none; }
+.site-shell .kernel-teaser { padding-block:clamp(24px,4vw,48px); border-bottom:1px solid var(--line); }
+.site-shell .kernel-teaser h2 { font-size:clamp(1.8rem,3vw,3rem); }
+.site-shell .kernel-teaser > div > p { margin-bottom:8px; }
+.site-shell .kernel-teaser > p { margin:0; align-self:start; }
+.site-shell .kernel-teaser > a { margin-top:0; padding-bottom:6px; }
+.site-shell .film-note { padding-block:24px; border-top:0; text-align:left; }
+.site-shell .film-note h2 { margin-top:6px; font-size:clamp(1.1rem,2vw,1.8rem); line-height:1.35; }
+.site-shell .now { padding-block:clamp(32px,4vw,56px); }
+.site-shell .hero-socials { align-items:center; }
+@media(max-width:600px) {
+ .site-shell { --nav-clearance:90px; }
+ .site-shell .hero h1 { letter-spacing:-.045em; }
+ .site-shell .work .engineering-insight { grid-template-columns:minmax(0,1fr); gap:5px; padding:12px; }
+ .skills-workbench { grid-template-columns:minmax(0,1fr); gap:22px; }
+ .site-shell .ferrari-editorial { display:grid; grid-template-columns:minmax(0,1fr) 80px; gap:12px; }
+ .site-shell .ferrari-mark .shield { width:64px; }
+ .site-shell .ferrari-mark > span { text-align:center; font-size:10px; }
+ .site-shell .kernel-teaser { gap:10px; }
+ .site-shell .hero-socials { gap:4px 16px; }
+}

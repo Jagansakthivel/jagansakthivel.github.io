@@ -159,7 +159,7 @@ function Project({ title, subtitle, description, stack, variant, liveUrl, source
   }, [fullscreen])
 
   return (
-    <article className={`project ${variant}`}>
+    <article className={`project ${variant}`} id={variant === "swift" ? "swiftdocs" : variant === "stream" ? "filestream" : variant === "local" ? "localdrop" : "capacity-connect"}>
       <header className="project-header">
       <div className="project-heading reveal">
         <span className="project-index"><span className="project-number">{({ swift: "01", stream: "02", local: "03", capacity: "04" })[variant]}</span>{variant === 'swift' ? 'Document utilities' : variant === 'stream' ? 'Media streaming & casting' : variant === 'local' ? 'Real-time networking' : 'Learning platform · Team project'}</span>
@@ -170,6 +170,12 @@ function Project({ title, subtitle, description, stack, variant, liveUrl, source
       <div className="project-visual reveal">
         <ScreenshotPreview variant={variant} onOpen={setFullscreen} />
       </div>
+      <div className="engineering-insight"><span>Engineering focus</span><p>{({
+        swift: 'Local file processing and service-worker caching keep document workflows independent of an upload backend.',
+        stream: 'Media Source Extensions enable progressive playback; signaling and media transport are separate paths.',
+        local: 'Receiver-confirmed progress and SHA-256 verification distinguish sending bytes from completing a transfer.',
+        capacity: 'Competency profiles and skill-gap data inform learning pathways in a React, Express and MongoDB application.',
+      })[variant]}</p></div>
       <ul className="project-highlights">{highlights.map(item => <li key={item}>{item}</li>)}</ul>
       <div className="project-meta reveal">
         <p>{description}</p>
@@ -181,7 +187,7 @@ function Project({ title, subtitle, description, stack, variant, liveUrl, source
       </button>
       <div id={`notes-${variant}`} className={`case-study ${expanded ? 'open' : ''}`} aria-hidden={!expanded} inert={!expanded}>
         <div><h5>The problem</h5><p>{caseStudy.problem}</p></div>
-        <div><h5>What I built</h5><p>{caseStudy.approach}</p></div>
+        <div><h5>{variant === "capacity" ? "What our team built" : "What I built"}</h5><p>{caseStudy.approach}</p></div>
         <div><h5>Underneath</h5><p>{caseStudy.architecture}</p></div>
       </div>
       {fullscreen && createPortal(<div className="preview-modal" role="dialog" aria-modal="true" aria-label={`${title} screenshot preview`} onMouseDown={event => { if (event.target === event.currentTarget) setFullscreen(null) }}>
@@ -192,84 +198,45 @@ function Project({ title, subtitle, description, stack, variant, liveUrl, source
   )
 }
 
-type Tool = {
-  name: string
-  slug?: string
-  category: 'development' | 'design' | 'databases' | 'ai'
-  description: string
-  depth: 'front' | 'mid' | 'back'
-  position: string
-  color: string
-  primary?: boolean
-}
-
-const tools: Tool[] = [
-  { name: 'React', slug: 'react', category: 'development', description: 'Building interactive user interfaces.', depth: 'front', position: 'p1', color: '#61dafb', primary: true },
-  { name: 'Figma', slug: 'figma', category: 'design', description: 'Designing interfaces and exploring product concepts.', depth: 'front', position: 'p2', color: '#f24e1e', primary: true },
-  { name: 'Tailwind CSS', slug: 'tailwindcss', category: 'development', description: 'Creating responsive, consistent interfaces.', depth: 'front', position: 'p3', color: '#06b6d4', primary: true },
-  { name: 'Google Antigravity', category: 'ai', description: 'AI-assisted software development.', depth: 'front', position: 'p4', color: '#8ab4f8', primary: true },
-  { name: 'JavaScript', slug: 'javascript', category: 'development', description: 'Programming interactive behavior for the web.', depth: 'mid', position: 'p5', color: '#f7df1e' },
-  { name: 'TypeScript', slug: 'typescript', category: 'development', description: 'Adding type safety to web applications.', depth: 'mid', position: 'p6', color: '#3178c6' },
-  { name: 'Node.js', slug: 'nodedotjs', category: 'development', description: 'Building server-side JavaScript applications.', depth: 'mid', position: 'p7', color: '#5fa04e' },
-  { name: 'GitHub', slug: 'github', category: 'development', description: 'Version control, collaboration and project hosting.', depth: 'mid', position: 'p8', color: '#e7e7e9' },
-  { name: 'MongoDB', slug: 'mongodb', category: 'databases', description: 'Working with document-oriented databases.', depth: 'mid', position: 'p9', color: '#47a248' },
-  { name: 'Express.js', slug: 'express', category: 'development', description: 'Creating web servers and REST APIs.', depth: 'back', position: 'p10', color: '#e7e7e9' },
-  { name: 'MySQL', slug: 'mysql', category: 'databases', description: 'Working with relational data.', depth: 'back', position: 'p11', color: '#4479a1' },
-  { name: 'Git', slug: 'git', category: 'development', description: 'Tracking and managing source changes.', depth: 'back', position: 'p12', color: '#f05032' },
-  { name: 'VS Code', slug: 'visualstudiocode', category: 'development', description: 'My primary code editor.', depth: 'back', position: 'p13', color: '#24a4eb' },
-  { name: 'Vite', slug: 'vite', category: 'development', description: 'Fast tooling for frontend projects.', depth: 'back', position: 'p14', color: '#646cff' },
-  { name: 'Linux', slug: 'linux', category: 'development', description: 'My development environment and technical playground.', depth: 'mid', position: 'p15', color: '#fcc624' },
-  { name: 'ChatGPT', slug: 'openai', category: 'ai', description: 'An assistant for research and development workflows.', depth: 'back', position: 'p16', color: '#e7e7e9' },
-  { name: 'GitHub Copilot', slug: 'githubcopilot', category: 'ai', description: 'AI-assisted coding inside the editor.', depth: 'back', position: 'p17', color: '#e7e7e9' },
-  { name: 'Gemini', slug: 'googlegemini', category: 'ai', description: 'An AI tool for exploration and problem solving.', depth: 'back', position: 'p18', color: '#8e75b2' },
-  { name: 'Vercel', slug: 'vercel', category: 'development', description: 'Deploying and sharing web projects.', depth: 'back', position: 'p19', color: '#e7e7e9' },
+const workbenchGroups = [
+  { title: 'Interfaces', level: 'Project experience', items: [
+    ['React', 'react', 'Interactive interfaces and application state in my browser apps.'],
+    ['TypeScript', 'typescript', 'Typed application code and shared protocol contracts.'],
+    ['JavaScript', 'javascript', 'Browser APIs, events and asynchronous workflows.'],
+    ['Tailwind CSS', 'tailwindcss', 'Responsive layouts and theme styling.'],
+  ] },
+  { title: 'Systems & delivery', level: 'Project experience', items: [
+    ['WebRTC', '', 'Peer-to-peer data channels for LocalDrop and FileStream.'],
+    ['Cloudflare Workers', '', 'Signaling and Durable Objects for connection coordination.'],
+    ['Git & GitHub', 'github', 'Version control, source repositories and deployment workflows.'],
+    ['Linux', 'linux', 'Development environment and system troubleshooting.'],
+  ] },
+  { title: 'Backend & data', level: 'Developing skills', items: [
+    ['Node.js', 'nodedotjs', 'JavaScript runtimes and server-side application development.'],
+    ['Express.js', 'express', 'HTTP routing and REST API fundamentals.'],
+    ['MongoDB', 'mongodb', 'Document models and application persistence.'],
+    ['MySQL', 'mysql', 'Relational queries and database fundamentals.'],
+  ] },
+  { title: 'Design & tooling', level: 'Supporting workflow', items: [
+    ['Figma', 'figma', 'Exploring interface layouts before implementation.'],
+    ['Vite', 'vite', 'Frontend development and production builds.'],
+    ['Vercel', 'vercel', 'Hosting and deploying web applications.'],
+    ['VS Code', 'visualstudiocode', 'Editing, debugging and reviewing code.'],
+  ] },
 ]
-
-const workflowStages = [
-  { title: 'Explore & design', description: 'Ideas, research and interface design', tools: ['ChatGPT', 'Gemini', 'Figma'] },
-  { title: 'Development environment', description: 'The workspace and coding assistants', tools: ['Linux', 'VS Code', 'Google Antigravity', 'GitHub Copilot'] },
-  { title: 'Frontend', description: 'The user-facing experience', tools: ['JavaScript', 'TypeScript', 'React', 'Tailwind CSS', 'Vite'] },
-  { title: 'Backend & data', description: 'APIs, application logic and persistence', tools: ['Node.js', 'Express.js', 'MongoDB', 'MySQL'] },
-  { title: 'Version control & delivery', description: 'From source code to a live application', tools: ['Git', 'GitHub', 'Vercel'] },
-]
-
 function Workbench() {
-  const [selected, setSelected] = useState('React')
-  const [visible, setVisible] = useState(false)
-  const sceneRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const element = sceneRef.current
-    if (!element) return
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '100px' })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
-  const currentTool = tools.find(tool => tool.name === selected)
   return (
     <section className="workbench section" id="workbench">
-      <div className="workbench-heading"><h2>My digital<br /><em>workbench.</em></h2><p>From an idea to a live product.</p></div>
-      <div className={`tool-scene workflow-scene ${visible ? 'running' : 'paused'}`} ref={sceneRef}>
-        <ol className="workflow-stages">
-          {workflowStages.map((stage, stageIndex) => (
-            <li className="workflow-stage" key={stage.title}>
-              <div className="workflow-stage-heading"><span className="workflow-stage-dot" aria-hidden="true" /><h3>{stage.title}</h3><p>{stage.description}</p></div>
-              <div className="workflow-nodes">
-                {stage.tools.map((name, index) => {
-                  const tool = tools.find(item => item.name === name)!
-                  return <button key={name}
-                    className={`tool-object tool-${tool.slug || 'antigravity'} ${selected === name ? 'selected' : ''}`}
-                    style={{ '--brand': tool.color, '--float-delay': `${-(stageIndex * 1.1 + index * .8)}s` } as CSSProperties}
-                    onMouseEnter={() => setSelected(name)} onFocus={() => setSelected(name)} onClick={() => setSelected(name)}
-                    aria-label={`${name}: ${tool.description}`} aria-pressed={selected === name}>
-                    <span className="tool-body"><img src={tool.slug ? publicAsset(`logos/${tool.slug}.svg`) : 'https://antigravity.google/assets/image/brand/antigravity-icon__full-color.png'} alt="" loading="lazy" /></span>
-                    <span className="tool-label"><b>{name}</b></span>
-                  </button>
-                })}
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div className="scene-caption" aria-live="polite"><b>{selected}</b><p>{currentTool?.description}</p></div>
+      <div className="workbench-heading"><h2>My digital<br /><em>workbench.</em></h2><p>Tools I use to build projects, and areas I’m continuing to learn.</p></div>
+      <div className="skills-workbench">
+        {workbenchGroups.map(group => <article className="skill-group" key={group.title}>
+          <header><h3>{group.title}</h3><p>{group.level}</p></header>
+          <ul>{group.items.map(([name, slug, description]) => <li key={name}>
+            <span className="skill-icon" aria-hidden="true">{slug ? <img className={'skill-logo-' + slug} src={publicAsset('logos/' + slug + '.svg')} alt="" width="24" height="24" onError={event => { event.currentTarget.hidden = true }} /> : <span>{name === 'WebRTC' ? 'RTC' : 'CF'}</span>}</span>
+            <div><h4>{name}</h4><p>{description}</p></div>
+          </li>)}</ul>
+        </article>)}
+        <p className="ai-workflow-note"><strong>AI-assisted workflow.</strong> I use Antigravity, ChatGPT, Gemini and Copilot for research, prototyping and debugging support. These are development aids, not substitutes for understanding the implementation.</p>
       </div>
     </section>
   )
@@ -648,20 +615,38 @@ function Portfolio() {
       })
     }, { threshold: 0.12 })
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) setActiveSection(entry.target.id)
-      })
-    }, { rootMargin: '-35% 0px -55% 0px' })
-    document.querySelectorAll('main section[id]').forEach(section => {
-      if (links.some(link => link.href === `#${section.id}`) || section.id === 'top') sectionObserver.observe(section)
-    })
+    // Choose the last section whose top has passed a reading line below the fixed header.
+    const sections = ['top', ...links.map(link => link.href.slice(1))]
+      .map(id => document.getElementById(id)).filter((section): section is HTMLElement => !!section)
+    let frame = 0
+    const updateActive = () => {
+      frame = 0
+      const line = (document.querySelector('.site-shell .nav')?.getBoundingClientRect().bottom ?? 76) + 28
+      let current = 'top'
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) current = section.id
+        else break
+      }
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact'
+      setActiveSection(current)
+    }
+    const scheduleActive = () => { if (!frame) frame = requestAnimationFrame(updateActive) }
+    window.addEventListener('scroll', scheduleActive, { passive: true })
+    window.addEventListener('resize', scheduleActive)
+    window.addEventListener('hashchange', scheduleActive)
+    const layoutObserver = new ResizeObserver(scheduleActive)
+    sections.forEach(section => layoutObserver.observe(section))
+    updateActive()
 
     return () => {
       document.removeEventListener('keydown', onKey)
       if (hashTimer) window.clearTimeout(hashTimer)
       observer.disconnect()
-      sectionObserver.disconnect()
+      layoutObserver.disconnect()
+      window.removeEventListener('scroll', scheduleActive)
+      window.removeEventListener('resize', scheduleActive)
+      window.removeEventListener('hashchange', scheduleActive)
+      cancelAnimationFrame(frame)
     }
   }, [])
 
@@ -671,7 +656,7 @@ function Portfolio() {
       <header className="nav">
         <a className="monogram" href="#top" aria-label="Jagan Sakthivel, home"><span>J</span><span>S</span></a>
         <nav className={menu ? 'open' : ''} id="primary-navigation" aria-label="Primary navigation">
-          {links.map(link => <a className={activeSection === link.href.slice(1) ? 'active' : ''} aria-current={activeSection === link.href.slice(1) ? 'location' : undefined} href={link.href} onClick={() => setMenu(false)} key={link.label}>{link.label}</a>)}
+          {links.map(link => <a className={activeSection === link.href.slice(1) ? 'active' : ''} aria-current={activeSection === link.href.slice(1) ? 'location' : undefined} href={link.href} onClick={() => { setMenu(false); setActiveSection(link.href.slice(1)) }} key={link.label}>{link.label}</a>)}
         </nav>
         <div className="nav-controls"><ThemeToggle /><button className="command-trigger" onClick={event => {
           paletteReturnFocus.current = event.currentTarget
@@ -692,9 +677,10 @@ function Portfolio() {
             <div className="hero-actions">
               <MagneticLink href="#work" className="button primary">Explore my work <Arrow /></MagneticLink>
               <MagneticLink href={publicAsset('resume.html')} className="button secondary">View résumé <Arrow /></MagneticLink>
+              <MagneticLink href="#contact" className="button secondary">Let’s talk <Arrow /></MagneticLink>
             </div>
             <p className="availability"><span className="status-dot" /> Open to software engineering internships</p>
-            <div className="hero-socials"><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={profile.gmail} target="_blank" rel="noopener noreferrer">Email ↗</a></div>
+            <div className="hero-socials"><a href={publicAsset("resume.pdf")} download="Jagan-Sakthivel-Resume.pdf">Download résumé ↓</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={profile.gmail} target="_blank" rel="noopener noreferrer">Email ↗</a></div>
           </div>
           <SignalSculpture />
         </section>
@@ -702,9 +688,9 @@ function Portfolio() {
         <section className="work section" id="work">
           <div className="section-intro"><h2>Selected<br /><em>projects.</em></h2><p>Live demos, source code, and engineering decisions behind four projects.</p></div>
           <Project title="SwiftDocs" subtitle="Your documents. Your device. Your privacy." description="A privacy-first document toolkit with intelligent drag-and-drop file routing." stack={['React', 'TypeScript', 'pdf-lib', 'PDF.js', 'PWA']} highlights={['15 PDF, document and image utilities', '100% local processing — no file uploads', 'PDF signing, AES protection and metadata scrubbing', 'Installable PWA with offline support']} variant="swift" liveUrl="https://swiftdocs-app.vercel.app/" sourceUrl="https://github.com/Jagansakthivel/swiftdocs" caseStudy={{ problem: 'Everyday document tasks often require uploading private files to a remote service or jumping between disconnected tools.', approach: 'SwiftDocs keeps processing in the browser and gathers the core PDF, document, and image workflows into one consistent tool directory.', architecture: 'An offline-first PWA built around browser file APIs and independent processing workflows. Local processing avoids a document-upload backend; each utility handles its own inputs and outputs.' }} />
-          <Project title="FileStream" subtitle="Local media. Direct connection." description="A private browser-to-browser media library, progressive video player and cross-device casting workspace." stack={['React', 'TypeScript', 'WebRTC', 'Media Source Extensions', 'Cloudflare Workers']} highlights={['Direct photo and video streaming without cloud media uploads', 'QR and PIN pairing with host approval', 'Progressive MP4 playback and remote seeking', 'Cross-device casting and playback controls']} variant="stream" liveUrl="https://filestream-app.vercel.app/" sourceUrl="https://github.com/Jagansakthivel/filestream" caseStudy={{ problem: 'Watching media stored on another device often means copying the entire file or uploading it first.', approach: 'FileStream lets paired browsers share media libraries, open remote photos and progressively stream compatible videos, with playback handoff and remote controls.', architecture: 'WebRTC data channels transport media directly when peer connectivity is available. Cloudflare Workers and Durable Objects coordinate pairing and signaling. Media Source Extensions support progressive MP4 playback and seeking. The pairing screenshot contains masked demonstration credentials.' }} />
+          <Project title="FileStream" subtitle="Local media. Direct connection." description="A private browser-to-browser media library, progressive video player and cross-device casting workspace." stack={['React', 'TypeScript', 'WebRTC', 'Media Source Extensions', 'Cloudflare Workers', 'Durable Objects']} highlights={['Direct photo and video streaming without cloud media uploads', 'QR and PIN pairing with host approval', 'Progressive MP4 playback and remote seeking', 'Cross-device casting and playback controls']} variant="stream" liveUrl="https://filestream-app.vercel.app/" sourceUrl="https://github.com/Jagansakthivel/filestream" caseStudy={{ problem: 'Watching media stored on another device often means copying the entire file or uploading it first.', approach: 'FileStream lets paired browsers share media libraries, open remote photos and progressively stream compatible videos, with playback handoff and remote controls.', architecture: 'WebRTC data channels transport media directly when peer connectivity is available. Cloudflare Workers and Durable Objects coordinate pairing and signaling. Media Source Extensions support progressive MP4 playback and seeking. The pairing screenshot contains masked demonstration credentials.' }} />
           <Project title="LocalDrop" subtitle="From here. To there." description="AirDrop-style browser sharing with transfer approval, live speed and progress tracking." stack={['React', 'TypeScript', 'WebRTC', 'Cloudflare Workers', 'Durable Objects']} highlights={['Direct WebRTC transfer with QR or PIN pairing', 'Files, folders, live clipboard and voice notes', 'SHA-256 verification and native Save As', 'Edge signaling with WebSocket Hibernation']} variant="local" liveUrl="https://localdrop-app.vercel.app/" sourceUrl="https://github.com/Jagansakthivel/localdrop" caseStudy={{ problem: 'Sharing a file or a piece of text between nearby devices should not require a complicated setup.', approach: 'LocalDrop pairs nearby devices using a four-digit PIN or QR code. I iterated on connection latency and transfer feedback, moving signaling from a cold-start-prone server to Cloudflare Workers and Durable Objects.', architecture: 'WebRTC data channels carry files directly between peers when a connection is established. Cloudflare Workers and a Durable Object coordinate signaling over WebSockets; receiver-confirmed bytes drive progress. The screenshot uses an inert demonstration session.' }} />
-          <Project title="Capacity Connect / LearnMe" subtitle="From potential to proficiency." description="A learning platform that maps competencies, identifies skill gaps and connects them to practical learning paths." stack={['React', 'Express', 'MongoDB']} highlights={['Competency profiling', 'Skill-gap analysis', 'Learning pathways', 'Assessments and certifications']} variant="capacity" liveUrl="https://cc-project-lyart.vercel.app/" sourceUrl="https://github.com/Jagan090/CC_PROJECT" caseStudy={{ problem: 'Learners need a clear view of current capability, gaps, and the practical next steps for improvement.', approach: 'Our Smart India Hackathon project connects competency profiling with targeted learning resources, assessments, and visible progression. The interface brings skill gaps and learning pathways together.', architecture: 'A React client connected to an Express application layer and MongoDB-backed data model.' }} />
+          <Project title="Capacity Connect / LearnMe" subtitle="From potential to proficiency." description="A Smart India Hackathon team project: a learning platform that maps competencies, identifies skill gaps and connects learners to practical resources and assessments." stack={['React', 'Express', 'MongoDB']} highlights={['Competency profiling', 'Skill-gap analysis', 'Learning pathways', 'Assessments and certifications']} variant="capacity" liveUrl="https://cc-project-lyart.vercel.app/" sourceUrl="https://github.com/Jagan090/CC_PROJECT" caseStudy={{ problem: 'Learners need a clear view of current capability, gaps, and the practical next steps for improvement.', approach: 'Our Smart India Hackathon project connects competency profiling with targeted learning resources, assessments, and visible progression. The interface brings skill gaps and learning pathways together.', architecture: 'A React client connected to an Express application layer and MongoDB-backed data model.' }} />
         </section>
 
 
@@ -725,12 +711,14 @@ function Portfolio() {
           <div className="section-intro"><h2>Courses &<br /><em>certifications.</em></h2><p>Coursework and skill assessments that complement my hands-on projects.</p></div>
           <div className="credential-list">
             {[
-              ['01', 'Meta · Coursera', 'Introduction to Front-End Development'],
-              ['02', 'Meta · Coursera', 'Programming with JavaScript'],
-              ['03', 'Meta · Coursera', 'Version Control'],
-              ['04', 'HackerRank', 'JavaScript (Intermediate)'],
-            ].map(([number, issuer, title]) => <article key={number} className="credential-row"><div><h3>{title}</h3><p>{issuer}</p></div></article>)}
+              ['01', 'Meta · Coursera', 'Introduction to Front-End Development', 'HTML, CSS and responsive web development fundamentals.'],
+              ['02', 'Meta · Coursera', 'Programming with JavaScript', 'JavaScript programming, functions, objects and debugging.'],
+              ['03', 'Meta · Coursera', 'Version Control', 'Git workflows, repositories and collaboration fundamentals.'],
+              ['04', 'HackerRank', 'JavaScript (Intermediate)', 'Intermediate JavaScript skill assessment.'],
+              ['05', 'Smart India Hackathon · Team project', 'Capacity Connect / LearnMe', 'Collaborative project exploring competency profiling and learning pathways.'],
+            ].map(([number, issuer, title, detail]) => <article key={number} className="credential-row"><span>{number}</span><div><h3>{title}</h3><p>{issuer}</p><p className="credential-detail">{detail}</p></div></article>)}
           </div>
+          <a className="credential-evidence" href={profile.github} target="_blank" rel="noreferrer">Explore my public repositories and contributions <Arrow /></a>
         </section>
 
         <section className="now section">
@@ -745,14 +733,14 @@ function Portfolio() {
         <FerrariEditorial />
 
         <section className="kernel-teaser" id="kernel">
-          <div><p>Kernel Diaries</p><h2>Nine systems.<br />Nine ways to think<br />about a desktop.</h2></div>
+          <div><p>Kernel Diaries</p><h2>Nine systems.<br />One curiosity.</h2></div>
           <p>I keep trying Linux distributions because each one makes different choices about work, control, and attention.</p>
           <a href={`${import.meta.env.BASE_URL}kernel-diaries`}>Open the exploration archive <Arrow /></a>
         </section>
 
         <section className="film-note">
           <p>And when I’m not changing a desktop or watching a race—</p>
-          <h2>I’m probably watching a Nolan film<br />and thinking about <em>time.</em></h2>
+          <h2>I’m probably watching a Nolan film and thinking about <em>time.</em></h2>
         </section>
 
         <section className="contact section" id="contact">
@@ -760,7 +748,7 @@ function Portfolio() {
           <h2><span>LET’S BUILD</span><span>SOMETHING</span><span>THAT MATTERS<i>.</i></span></h2>
           <div className="contact-row">
             <div className="email-contact"><MagneticLink href={profile.gmail} newTab className="contact-primary">Email me <Arrow /></MagneticLink><a className="email-address" href={profile.mailto} title="Open in your email app">{profile.email}</a></div>
-            <div className="social-links"><a href={profile.github} target="_blank" rel="noreferrer">GitHub  ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn  ↗</a><a href={profile.mailto}>Mail app ↗</a><a href={publicAsset('resume.html')}>Résumé  ↗</a></div>
+            <div className="social-links"><a href={profile.github} target="_blank" rel="noreferrer">GitHub  ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn  ↗</a><a href={profile.mailto}>Mail app ↗</a><a href={publicAsset('resume.html')}>Résumé ↗</a><a href={publicAsset("resume.pdf")} download="Jagan-Sakthivel-Resume.pdf">Download PDF ↓</a></div>
           </div>
           <footer><a className="monogram" href="#top"><span>J</span><span>S</span></a><p>© {new Date().getFullYear()} Jagan Sakthivel</p><a href="#top">Back to top ↑</a></footer>
         </section>
