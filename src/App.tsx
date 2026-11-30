@@ -66,85 +66,60 @@ function MagneticLink({
 
 type ProjectVariant = 'swift' | 'stream' | 'local' | 'capacity'
 type ScreenshotSelection = { src: string; alt: string }
+type ShowcaseScreen = { file: string; title: string; label: string; description: string; alt: string; width: number; height: number }
 
-function ProjectScreenshot({ className, src, alt, onOpen }: ScreenshotSelection & { className: string; onOpen: (image: ScreenshotSelection) => void }) {
-  const windows: Record<string, { width: number; height: number; title: string }> = {
-    'swift-primary': { width: 837, height: 961, title: 'SwiftDocs — All tools' },
-    'swift-secondary': { width: 840, height: 596, title: 'SwiftDocs — Compress PDF' },
-    'stream-primary': { width: 800, height: 402, title: 'FileStream — Device pairing' },
-    'stream-secondary': { width: 800, height: 401, title: 'FileStream — Media library' },
-    'local-primary': { width: 1571, height: 949, title: 'LocalDrop — Device pairing' },
-    'capacity-primary': { width: 1054, height: 887, title: 'Capacity Connect — Skills' },
-    'capacity-secondary': { width: 1333, height: 958, title: 'LearnMe — Home' },
-  }
-  const { width, height, title } = windows[className]
-  return <button type="button" className={`screen-frame ${className}`} onClick={() => onOpen({ src, alt })} aria-label={`Enlarge ${title}: ${alt}`}>
-    <span className="window-titlebar" aria-hidden="true">
-      <span className="window-lights"><i /><i /><i /></span>
-      <span className="window-title">{title}</span>
-      <span className="window-expand"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.5h4.5V8M16.5 3.5 11 9M8 16.5H3.5V12M3.5 16.5 9 11" /></svg></span>
-    </span>
-    <span className="window-content"><img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" /></span>
-  </button>
+const showcaseScreens: Record<ProjectVariant, ShowcaseScreen[]> = {
+  swift: [
+    { file: 'swiftdocs-compressor.png', title: 'SwiftDocs — Compress PDF', label: 'PDF compressor', description: 'Choose a compression level and process documents directly on your device.', alt: 'SwiftDocs PDF compressor interface', width: 840, height: 596 },
+    { file: 'swiftdocs-tools.png', title: 'SwiftDocs — All tools', label: 'Tool directory', description: 'A single workspace for 15 PDF, document and image utilities.', alt: 'SwiftDocs tool directory showing its browser-local document utility suite', width: 837, height: 961 },
+  ],
+  stream: [
+    { file: 'filestream-pairing-demo.webp', title: 'FileStream — Device pairing', label: 'Connect devices', description: 'Pair two browsers using QR or PIN, with host approval. Demo credentials are masked.', alt: 'FileStream device pairing workspace with QR and PIN masked for demonstration', width: 800, height: 402 },
+    { file: 'filestream-library.webp', title: 'FileStream — Media library', label: 'Browse media', description: 'Browse photos and videos shared by a connected device without uploading them to cloud storage.', alt: 'FileStream connected device media library and sharing controls', width: 800, height: 401 },
+  ],
+  local: [
+    { file: 'localdrop-pairing-demo.png', title: 'LocalDrop — Device pairing', label: 'Pair and share', description: 'Connect nearby devices in the browser to send files, folders and text. The invitation is an inert demonstration.', alt: 'LocalDrop device pairing interface using an expired demonstration code and inert QR payload', width: 1571, height: 949 },
+  ],
+  capacity: [
+    { file: 'learnme-home.png', title: 'LearnMe — Home', label: 'Learning workspace', description: 'Explore courses and personalized learning pathways.', alt: 'LearnMe homepage with courses and learning pathways', width: 1333, height: 958 },
+    { file: 'capacity-profile.png', title: 'Capacity Connect — Skills', label: 'Skills profile', description: 'View competencies, identify skill gaps and track development.', alt: 'Capacity Connect competency profile and skill-gap analysis dashboard', width: 1054, height: 887 },
+  ],
 }
 
 function ScreenshotPreview({ variant, onOpen }: { variant: ProjectVariant; onOpen: (image: ScreenshotSelection) => void }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const move = (event: MouseEvent<HTMLDivElement>) => {
-    if (!ref.current || window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return
-    const rect = ref.current.getBoundingClientRect()
-    const x = (event.clientX - rect.left) / rect.width - .5
-    const y = (event.clientY - rect.top) / rect.height - .5
-    ref.current.style.setProperty('--shift-x', `${x * 16}px`)
-    ref.current.style.setProperty('--shift-y', `${y * 12}px`)
-    ref.current.style.setProperty('--rotate-x', `${-y * 2.4}deg`)
-    ref.current.style.setProperty('--rotate-y', `${x * 3.2}deg`)
-  }
-
-  if (variant === 'swift') {
-    return <div className="screenshot-stage swift-stage" ref={ref} onMouseMove={move} onMouseLeave={() => {
-      ref.current?.style.setProperty('--shift-x', '0px')
-      ref.current?.style.setProperty('--shift-y', '0px')
-      ref.current?.style.setProperty('--rotate-x', '0deg')
-      ref.current?.style.setProperty('--rotate-y', '0deg')
-    }}>
-      <ProjectScreenshot className="swift-primary" src={publicAsset('projects/swiftdocs-tools.png')} alt="SwiftDocs tool directory showing its browser-local document utility suite" onOpen={onOpen} />
-      <ProjectScreenshot className="swift-secondary" src={publicAsset('projects/swiftdocs-compressor.png')} alt="SwiftDocs PDF compressor interface" onOpen={onOpen} />
+  const screens = showcaseScreens[variant]
+  const [selected, setSelected] = useState(0)
+  const screen = screens[selected] ?? screens[0]
+  const src = publicAsset('projects/' + screen.file)
+  const portrait = screen.height > screen.width
+  return (
+    <div className="project-showcase" data-single={screens.length === 1} data-portrait={portrait}>
+      <div className="showcase-main">
+        <button type="button" className="screen-frame showcase-window" style={{ '--portrait-width': Math.round(screen.width / screen.height * 490) + 'px' } as CSSProperties} onClick={() => onOpen({ src, alt: screen.alt })} aria-label={'Enlarge ' + screen.title}>
+          <span className="window-titlebar" aria-hidden="true">
+            <span className="window-lights"><i /><i /><i /></span>
+            <span className="window-title">{screen.title}</span>
+            <span className="window-expand"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.5h4.5V8M16.5 3.5 11 9M8 16.5H3.5V12M3.5 16.5 9 11" /></svg></span>
+          </span>
+          <span className="window-content" key={screen.file}><img src={src} alt={screen.alt} width={screen.width} height={screen.height} loading="lazy" decoding="async" /></span>
+        </button>
+      </div>
+      <div className="showcase-controls">
+        <div className="showcase-caption" aria-live="polite">
+          <span className="showcase-kicker">Interface / {String(selected + 1).padStart(2, '0')}</span>
+          <h5>{screen.label}</h5>
+          <p>{screen.description}</p>
+        </div>
+        {screens.length > 1 && <div className="showcase-scenes" role="group" aria-label="Choose interface preview">
+          {screens.map((item, index) => <button key={item.file} type="button" className="showcase-scene" aria-pressed={index === selected} onClick={() => setSelected(index)}>
+            <span className="showcase-thumb"><img src={publicAsset('projects/' + item.file)} width={item.width} height={item.height} alt="" loading="lazy" decoding="async" /></span>
+            <span className="showcase-scene-label"><small>{String(index + 1).padStart(2, '0')}</small><b>{item.label}</b></span>
+          </button>)}
+        </div>}
+        <button type="button" className="showcase-enlarge" onClick={() => onOpen({ src, alt: screen.alt })}>View full screenshot <Arrow /></button>
+      </div>
     </div>
-  }
-
-  if (variant === 'stream') {
-    return <div className="screenshot-stage stream-stage" ref={ref} onMouseMove={move} onMouseLeave={() => {
-      ref.current?.style.setProperty('--shift-x', '0px')
-      ref.current?.style.setProperty('--shift-y', '0px')
-      ref.current?.style.setProperty('--rotate-x', '0deg')
-      ref.current?.style.setProperty('--rotate-y', '0deg')
-    }}>
-      <ProjectScreenshot className="stream-primary" src={publicAsset('projects/filestream-pairing-demo.webp')} alt="FileStream device pairing workspace with QR and PIN masked for demonstration" onOpen={onOpen} />
-      <ProjectScreenshot className="stream-secondary" src={publicAsset('projects/filestream-library.webp')} alt="FileStream connected device media library and sharing controls" onOpen={onOpen} />
-    </div>
-  }
-
-  if (variant === 'local') {
-    return <div className="screenshot-stage local-stage" ref={ref} onMouseMove={move} onMouseLeave={() => {
-      ref.current?.style.setProperty('--shift-x', '0px')
-      ref.current?.style.setProperty('--shift-y', '0px')
-      ref.current?.style.setProperty('--rotate-x', '0deg')
-      ref.current?.style.setProperty('--rotate-y', '0deg')
-    }}>
-      <ProjectScreenshot className="local-primary" src={publicAsset('projects/localdrop-pairing-demo.png')} alt="LocalDrop device pairing interface using an expired demonstration code and inert QR payload" onOpen={onOpen} />
-    </div>
-  }
-
-  return <div className="screenshot-stage capacity-stage" ref={ref} onMouseMove={move} onMouseLeave={() => {
-    ref.current?.style.setProperty('--shift-x', '0px')
-    ref.current?.style.setProperty('--shift-y', '0px')
-    ref.current?.style.setProperty('--rotate-x', '0deg')
-    ref.current?.style.setProperty('--rotate-y', '0deg')
-  }}>
-    <ProjectScreenshot className="capacity-primary" src={publicAsset('projects/capacity-profile.png')} alt="Capacity Connect competency profile and skill-gap analysis dashboard" onOpen={onOpen} />
-    <ProjectScreenshot className="capacity-secondary" src={publicAsset('projects/learnme-home.png')} alt="LearnMe homepage with courses and learning pathways" onOpen={onOpen} />
-  </div>
+  )
 }
 
 type ProjectProps = {
@@ -187,7 +162,7 @@ function Project({ title, subtitle, description, stack, variant, liveUrl, source
     <article className={`project ${variant}`}>
       <header className="project-header">
       <div className="project-heading reveal">
-        <span className="project-index">{variant === 'swift' ? 'Document utilities' : variant === 'stream' ? 'Media streaming & casting' : variant === 'local' ? 'Real-time networking' : 'Learning platform · Team project'}</span>
+        <span className="project-index"><span className="project-number">{({ swift: "01", stream: "02", local: "03", capacity: "04" })[variant]}</span>{variant === 'swift' ? 'Document utilities' : variant === 'stream' ? 'Media streaming & casting' : variant === 'local' ? 'Real-time networking' : 'Learning platform · Team project'}</span>
         <div><h3>{title}</h3><h4>{subtitle}</h4></div>
       </div>
       <div className="project-quick-links">{liveUrl && <a href={liveUrl} target="_blank" rel="noreferrer">Open demo <Arrow /></a>}{sourceUrl && <a href={sourceUrl} target="_blank" rel="noreferrer"><Github /> Repository <Arrow /></a>}</div>
@@ -209,7 +184,7 @@ function Project({ title, subtitle, description, stack, variant, liveUrl, source
         <div><h5>What I built</h5><p>{caseStudy.approach}</p></div>
         <div><h5>Underneath</h5><p>{caseStudy.architecture}</p></div>
       </div>
-      {fullscreen && createPortal(<div className="preview-modal" role="dialog" aria-modal="true" aria-label={`${title} screenshot preview`} onMouseDown={() => setFullscreen(null)}>
+      {fullscreen && createPortal(<div className="preview-modal" role="dialog" aria-modal="true" aria-label={`${title} screenshot preview`} onMouseDown={event => { if (event.target === event.currentTarget) setFullscreen(null) }}>
         <button ref={closeRef} onClick={() => setFullscreen(null)} aria-label="Close preview">Close ×</button>
         <div className="modal-art" onMouseDown={event => event.stopPropagation()}><img className="modal-image" src={fullscreen.src} alt={fullscreen.alt} /></div>
       </div>, document.body)}
