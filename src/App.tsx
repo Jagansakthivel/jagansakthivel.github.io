@@ -7,7 +7,6 @@ const links = [
   { label: 'Workbench', href: '#workbench' },
   { label: 'About', href: '#about' },
   { label: 'Credentials', href: '#credentials' },
-  { label: 'Lab', href: '#lab' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -65,13 +64,15 @@ function MagneticLink({
   )
 }
 
-type ProjectVariant = 'swift' | 'local' | 'capacity'
+type ProjectVariant = 'swift' | 'stream' | 'local' | 'capacity'
 type ScreenshotSelection = { src: string; alt: string }
 
 function ProjectScreenshot({ className, src, alt, onOpen }: ScreenshotSelection & { className: string; onOpen: (image: ScreenshotSelection) => void }) {
   const windows: Record<string, { width: number; height: number; title: string }> = {
     'swift-primary': { width: 837, height: 961, title: 'SwiftDocs — All tools' },
     'swift-secondary': { width: 840, height: 596, title: 'SwiftDocs — Compress PDF' },
+    'stream-primary': { width: 800, height: 402, title: 'FileStream — Device pairing' },
+    'stream-secondary': { width: 800, height: 401, title: 'FileStream — Media library' },
     'local-primary': { width: 1571, height: 949, title: 'LocalDrop — Device pairing' },
     'capacity-primary': { width: 1054, height: 887, title: 'Capacity Connect — Skills' },
     'capacity-secondary': { width: 1333, height: 958, title: 'LearnMe — Home' },
@@ -109,6 +110,18 @@ function ScreenshotPreview({ variant, onOpen }: { variant: ProjectVariant; onOpe
     }}>
       <ProjectScreenshot className="swift-primary" src={publicAsset('projects/swiftdocs-tools.png')} alt="SwiftDocs tool directory showing its browser-local document utility suite" onOpen={onOpen} />
       <ProjectScreenshot className="swift-secondary" src={publicAsset('projects/swiftdocs-compressor.png')} alt="SwiftDocs PDF compressor interface" onOpen={onOpen} />
+    </div>
+  }
+
+  if (variant === 'stream') {
+    return <div className="screenshot-stage stream-stage" ref={ref} onMouseMove={move} onMouseLeave={() => {
+      ref.current?.style.setProperty('--shift-x', '0px')
+      ref.current?.style.setProperty('--shift-y', '0px')
+      ref.current?.style.setProperty('--rotate-x', '0deg')
+      ref.current?.style.setProperty('--rotate-y', '0deg')
+    }}>
+      <ProjectScreenshot className="stream-primary" src={publicAsset('projects/filestream-pairing-demo.webp')} alt="FileStream device pairing workspace with QR and PIN masked for demonstration" onOpen={onOpen} />
+      <ProjectScreenshot className="stream-secondary" src={publicAsset('projects/filestream-library.webp')} alt="FileStream connected device media library and sharing controls" onOpen={onOpen} />
     </div>
   }
 
@@ -174,7 +187,7 @@ function Project({ title, subtitle, description, stack, variant, liveUrl, source
     <article className={`project ${variant}`}>
       <header className="project-header">
       <div className="project-heading reveal">
-        <span className="project-index">{variant === 'swift' ? 'Document utilities' : variant === 'local' ? 'Real-time networking' : 'Learning platform · Team project'}</span>
+        <span className="project-index">{variant === 'swift' ? 'Document utilities' : variant === 'stream' ? 'Media streaming & casting' : variant === 'local' ? 'Real-time networking' : 'Learning platform · Team project'}</span>
         <div><h3>{title}</h3><h4>{subtitle}</h4></div>
       </div>
       <div className="project-quick-links">{liveUrl && <a href={liveUrl} target="_blank" rel="noreferrer">Open demo <Arrow /></a>}{sourceUrl && <a href={sourceUrl} target="_blank" rel="noreferrer"><Github /> Repository <Arrow /></a>}</div>
@@ -712,26 +725,13 @@ function Portfolio() {
         </section>
 
         <section className="work section" id="work">
-          <div className="section-intro"><h2>Selected<br /><em>projects.</em></h2><p>Live demos, source code, and engineering decisions behind three projects.</p></div>
+          <div className="section-intro"><h2>Selected<br /><em>projects.</em></h2><p>Live demos, source code, and engineering decisions behind four projects.</p></div>
           <Project title="SwiftDocs" subtitle="Your documents. Your device. Your privacy." description="A privacy-first document toolkit with intelligent drag-and-drop file routing." stack={['React', 'TypeScript', 'pdf-lib', 'PDF.js', 'PWA']} highlights={['15 PDF, document and image utilities', '100% local processing — no file uploads', 'PDF signing, AES protection and metadata scrubbing', 'Installable PWA with offline support']} variant="swift" liveUrl="https://swiftdocs-app.vercel.app/" sourceUrl="https://github.com/Jagansakthivel/swiftdocs" caseStudy={{ problem: 'Everyday document tasks often require uploading private files to a remote service or jumping between disconnected tools.', approach: 'SwiftDocs keeps processing in the browser and gathers the core PDF, document, and image workflows into one consistent tool directory.', architecture: 'An offline-first PWA built around browser file APIs and independent processing workflows. Local processing avoids a document-upload backend; each utility handles its own inputs and outputs.' }} />
+          <Project title="FileStream" subtitle="Local media. Direct connection." description="A private browser-to-browser media library, progressive video player and cross-device casting workspace." stack={['React', 'TypeScript', 'WebRTC', 'Media Source Extensions', 'Cloudflare Workers']} highlights={['Direct photo and video streaming without cloud media uploads', 'QR and PIN pairing with host approval', 'Progressive MP4 playback and remote seeking', 'Cross-device casting and playback controls']} variant="stream" liveUrl="https://filestream-app.vercel.app/" sourceUrl="https://github.com/Jagansakthivel/filestream" caseStudy={{ problem: 'Watching media stored on another device often means copying the entire file or uploading it first.', approach: 'FileStream lets paired browsers share media libraries, open remote photos and progressively stream compatible videos, with playback handoff and remote controls.', architecture: 'WebRTC data channels transport media directly when peer connectivity is available. Cloudflare Workers and Durable Objects coordinate pairing and signaling. Media Source Extensions support progressive MP4 playback and seeking. The pairing screenshot contains masked demonstration credentials.' }} />
           <Project title="LocalDrop" subtitle="From here. To there." description="AirDrop-style browser sharing with transfer approval, live speed and progress tracking." stack={['React', 'TypeScript', 'WebRTC', 'Cloudflare Workers', 'Durable Objects']} highlights={['Direct WebRTC transfer with QR or PIN pairing', 'Files, folders, live clipboard and voice notes', 'SHA-256 verification and native Save As', 'Edge signaling with WebSocket Hibernation']} variant="local" liveUrl="https://localdrop-app.vercel.app/" sourceUrl="https://github.com/Jagansakthivel/localdrop" caseStudy={{ problem: 'Sharing a file or a piece of text between nearby devices should not require a complicated setup.', approach: 'LocalDrop pairs nearby devices using a four-digit PIN or QR code. I iterated on connection latency and transfer feedback, moving signaling from a cold-start-prone server to Cloudflare Workers and Durable Objects.', architecture: 'WebRTC data channels carry files directly between peers when a connection is established. Cloudflare Workers and a Durable Object coordinate signaling over WebSockets; receiver-confirmed bytes drive progress. The screenshot uses an inert demonstration session.' }} />
           <Project title="Capacity Connect / LearnMe" subtitle="From potential to proficiency." description="A learning platform that maps competencies, identifies skill gaps and connects them to practical learning paths." stack={['React', 'Express', 'MongoDB']} highlights={['Competency profiling', 'Skill-gap analysis', 'Learning pathways', 'Assessments and certifications']} variant="capacity" liveUrl="https://cc-project-lyart.vercel.app/" sourceUrl="https://github.com/Jagan090/CC_PROJECT" caseStudy={{ problem: 'Learners need a clear view of current capability, gaps, and the practical next steps for improvement.', approach: 'Our Smart India Hackathon project connects competency profiling with targeted learning resources, assessments, and visible progression. The interface brings skill gaps and learning pathways together.', architecture: 'A React client connected to an Express application layer and MongoDB-backed data model.' }} />
         </section>
 
-        <section className="lab section" id="lab">
-          <div className="lab-layout">
-            <div className="lab-copy"><h2>Experiments<br /><em>in progress.</em></h2><p>A place for prototypes and questions I’m still pulling apart.</p></div>
-            <article className="lab-feature">
-              <div className="lab-index">FileStream <span>Live demo</span></div>
-              <div className="stream-art">
-                <div className="stream-node source">File</div>
-                <div className="stream-lines">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
-                <div className="stream-node target">Receiver</div>
-              </div>
-              <div className="lab-detail"><div><h3><a href="https://filestream-app.vercel.app/" target="_blank" rel="noreferrer">FileStream ↗</a></h3><p>Private browser-to-browser media streaming and casting, with progressive video playback and remote controls.</p></div><p className="lab-tech">React · WebRTC · Cloudflare Workers</p></div>
-            </article>
-          </div>
-        </section>
 
         <Workbench />
 

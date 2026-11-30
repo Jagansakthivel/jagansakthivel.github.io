@@ -963,3 +963,8 @@ body { font-size: 16px; line-height: 1.55; }
 @media(hover:none),(prefers-reduced-motion:reduce) {
  .site-shell .screen-frame,.site-shell .magnetic { transform:none !important; }
 }
+
+/* FileStream: two real interface captures; no cropping, stacked on smaller screens. */
+.site-shell .screenshot-stage.stream-stage { grid-template-columns: repeat(2,minmax(0,1fr)); align-items:center; }
+.site-shell .stream-stage .screen-frame { position:relative; inset:auto; width:100%; min-width:0; }
+@media(max-width: 767px) { .site-shell .screenshot-stage.stream-stage { grid-template-columns:minmax(0,1fr); } }
